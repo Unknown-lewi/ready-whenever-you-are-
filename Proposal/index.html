@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>May I Be Your Boyfriend? 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --crimson: #7B1228;
+    --rose: #A31830;
+    --blush: #F7C5C5;
+    --cream: #FFF8F8;
+    --gold: #C9A96E;
+    --text-light: #fff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--crimson);
+    color: var(--text-light);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #1a0a10;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 50%, rgba(123,18,40,0.55) 0%, transparent 65%),
+      radial-gradient(ellipse at 70% 50%, rgba(123,18,40,0.45) 0%, transparent 65%);
+    z-index: 1;
+  }
+
+  .hero-photo {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.4;
+  }
+
+  .hero-photo-frame {
+    width: 260px;
+    height: 180px;
+    background: rgba(255,255,255,0.07);
+    border: 2px solid rgba(255,255,255,0.15);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.3);
+    font-size: 13px;
+    letter-spacing: 1px;
+    opacity: 0.6;
+    backdrop-filter: blur(2px);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  .hero-may {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(3.5rem, 10vw, 7rem);
+    color: #fff;
+    line-height: 1;
+    animation: fadeInDown 1.2s ease both;
+  }
+
+  .hero-question {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(3rem, 9vw, 6.5rem);
+    color: var(--blush);
+    text-shadow: 2px 2px 0 rgba(123,18,40,0.5);
+    line-height: 1.05;
+    animation: fadeInDown 1.5s ease both;
+  }
+
+  .hero-sub {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    color: rgba(255,255,255,0.7);
+    margin-top: 1rem;
+    letter-spacing: 0.1em;
+    animation: fadeInDown 1.8s ease both;
+  }
+
+  .hero-hearts {
+    margin-top: 1.5rem;
+    font-size: 1.8rem;
+    animation: pulse 2s infinite;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    opacity: 0.6;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+  .scroll-hint::after { content: '↓'; font-size: 1.2rem; }
+
+  /* ── MESSAGE SECTION ── */
+  .message-section {
+    background: var(--rose);
+    padding: 5rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .message-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+  }
+
+  .message-photo {
+    aspect-ratio: 3/4;
+    background: rgba(0,0,0,0.25);
+    border-radius: 6px;
+    border: 3px solid rgba(255,255,255,0.25);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .message-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .message-card {
+    background: rgba(255,255,255,0.08);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    backdrop-filter: blur(4px);
+  }
+
+  .message-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    color: var(--blush);
+  }
+
+  .message-text {
+    font-size: 0.92rem;
+    line-height: 1.9;
+    color: rgba(255,255,255,0.88);
+    font-weight: 300;
+  }
+
+  /* ── GALLERY ── */
+  .gallery-section {
+    background: linear-gradient(160deg, #8B1525 0%, #6B0D1C 60%, #8B2560 100%);
+    padding: 5rem 2rem;
+    position: relative;
+  }
+
+  .section-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    text-align: center;
+    margin-bottom: 3rem;
+    color: #fff;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  }
+
+  .polaroid-grid {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .polaroid {
+    background: #fff;
+    padding: 10px 10px 36px;
+    box-shadow: 3px 5px 18px rgba(0,0,0,0.4);
+    transform: rotate(var(--rot, -2deg));
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+  }
+
+  .polaroid:hover {
+    transform: rotate(0deg) scale(1.05);
+    box-shadow: 6px 10px 28px rgba(0,0,0,0.5);
+    z-index: 5;
+    position: relative;
+  }
+
+  .polaroid:nth-child(1) { --rot: -3deg; }
+  .polaroid:nth-child(2) { --rot: 2deg; }
+  .polaroid:nth-child(3) { --rot: -1deg; }
+  .polaroid:nth-child(4) { --rot: 3deg; }
+  .polaroid:nth-child(5) { --rot: -2deg; }
+  .polaroid:nth-child(6) { --rot: 1deg; }
+
+  .polaroid-img {
+    width: 100%;
+    aspect-ratio: 1;
+    background: #f0e8e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #c9a0a8;
+    font-size: 11px;
+    letter-spacing: 1px;
+    overflow: hidden;
+  }
+
+  .polaroid-caption {
+    text-align: center;
+    margin-top: 8px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.1rem;
+    color: #7B1228;
+  }
+
+  .heart-deco {
+    position: absolute;
+    font-size: 1.5rem;
+    opacity: 0.5;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  /* ── SPECIAL PARAGRAPH SECTION ── */
+  .special-section {
+    background: #3d0812;
+    padding: 5rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .special-section::before {
+    content: '♡';
+    position: absolute;
+    font-size: 20rem;
+    color: rgba(255,255,255,0.02);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .special-inner {
+    max-width: 650px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .special-eyebrow {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+  }
+
+  .special-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    line-height: 1.9;
+    color: rgba(255,255,255,0.9);
+  }
+
+  .special-text em {
+    font-style: normal;
+    color: var(--blush);
+    font-weight: 700;
+  }
+
+  /* ── PROPOSAL / ANSWER SECTION ── */
+  .proposal-section {
+    background: var(--rose);
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+
+  .proposal-question {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2.8rem, 8vw, 5.5rem);
+    color: #fff;
+    margin-bottom: 3rem;
+    text-shadow: 0 2px 15px rgba(0,0,0,0.2);
+  }
+
+  .answer-buttons {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+
+  .btn-yes {
+    background: #fff;
+    color: var(--crimson);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 1rem 3rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .btn-yes:hover {
+    transform: scale(1.08);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  }
+
+  .btn-no {
+    background: transparent;
+    color: rgba(255,255,255,0.6);
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    padding: 1rem 2rem;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+  }
+
+  #yesMsg {
+    display: none;
+    margin-top: 2.5rem;
+    animation: fadeInDown 0.8s ease both;
+  }
+
+  #yesMsg .yes-text {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    color: #fff;
+  }
+
+  /* ── LETTER SECTION ── */
+  .letter-section {
+    background: var(--crimson);
+    padding: 5rem 2rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .letter-photo-small {
+    width: 180px;
+    flex-shrink: 0;
+    aspect-ratio: 16/9;
+    background: rgba(0,0,0,0.25);
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.35);
+    font-size: 11px;
+    align-self: center;
+  }
+
+  .letter-paper {
+    background: #fff;
+    color: #333;
+    padding: 2.5rem 2.5rem 2.5rem 3.5rem;
+    max-width: 420px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.88rem;
+    line-height: 2;
+    position: relative;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.35);
+    transform: rotate(1.5deg);
+  }
+
+  .letter-paper::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      transparent,
+      transparent calc(2rem - 1px),
+      rgba(173,216,230,0.4) calc(2rem - 1px),
+      rgba(173,216,230,0.4) 2rem
+    );
+    pointer-events: none;
+  }
+
+  .letter-paper::after {
+    content: '';
+    position: absolute;
+    left: 2.5rem; top: 0; bottom: 0; width: 1px;
+    background: rgba(255,182,193,0.6);
+  }
+
+  .letter-text {
+    position: relative;
+    z-index: 1;
+    font-weight: 300;
+    color: #2a2a2a;
+  }
+
+  .letter-greeting {
+    font-style: italic;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+    color: var(--crimson);
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: #3d0812;
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+
+  .footer-heart {
+    font-size: 3rem;
+    animation: pulse 1.8s infinite;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .footer-text {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2rem;
+    color: var(--blush);
+  }
+
+  .footer-sub {
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* ── FLOATING HEARTS ── */
+  .floating-hearts {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 999;
+    overflow: hidden;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  .fheart {
+    position: absolute;
+    bottom: -50px;
+    font-size: 1.2rem;
+    animation: floatUp linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-8px); }
+  }
+
+  @media (max-width: 640px) {
+    .message-inner { grid-template-columns: 1fr; }
+    .message-photo:first-child, .message-photo:last-child { display: none; }
+    .letter-section { flex-direction: column; align-items: center; }
+    .letter-photo-small { width: 100%; max-width: 300px; }
+    .letter-paper { transform: none; }
+    .polaroid-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .upload-hint {
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+</style>
+</head>
+<body>
+
+<div class="floating-hearts" id="floatingHearts"></div>
+
+<!-- ══════ HERO ══════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-photo">
+    <img src="HERO.jpeg" alt="hero">
+  </div>
+  <div class="hero-content">
+    <div class="hero-may">May I be</div>
+    <div class="hero-question">Your Boyfriend?</div>
+    <div class="hero-sub">A question I've been keeping for some time</div>
+    <div class="hero-hearts">💕 ❤️ 💕</div>
+  </div>
+  <div class="scroll-hint">scroll</div>
+</section>
+
+<!-- ══════ MESSAGE ══════ -->
+<section class="message-section">
+  <div class="message-inner">
+    <div class="message-card">
+      <div class="message-title">Before you get to answer that...</div>
+      <p class="message-text">
+        Who says it has to be third time's the charm? I'm hoping second time's enough. The first time, I didn't really get an answer 
+        and that's okay because I understand how you felt. But my feelings for you didn't change, if anything, they only became more real.
+         You mean so much to me, and I care about you in a way that makes me want to be patient, understanding and intentional with you. 
+         I'm not here to pressure you or rush you into anything, I just want to be honest about how I feel. I would genuinely love 
+         the chance to be yours, to care for you, make you smile, support you and build something beautiful with you whenever you 
+         feel ready.💕
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="gallery-section">
+  <span class="heart-deco" style="top:2rem;left:2rem;animation-delay:0s">❤️</span>
+  <span class="heart-deco" style="top:3rem;right:3rem;animation-delay:1s">💕</span>
+  <span class="heart-deco" style="bottom:2rem;left:5rem;animation-delay:2s">❤️</span>
+
+  <h2 class="section-title">Moments with You</h2>
+
+  <div class="polaroid-grid">
+    <div class="polaroid">
+      <div class="polaroid-img"><img src="WALLPAPER.jpeg" style="width:100%;height:100%;object-fit:cover;"></div>
+      <div class="polaroid-caption">You ♡</div>
+    </div>
+    <div class="polaroid">
+      <div class="polaroid-img"><img src="CSR.jpeg" style="width:100%;height:100%;object-fit:cover;"></div>
+      <div class="polaroid-caption">Us ♡</div>
+    </div>
+    <div class="polaroid">
+      <div class="polaroid-img"><img src="KISSING.jpeg" style="width:100%;height:100%;object-fit:cover;"></div>
+      <div class="polaroid-caption">Together ♡</div>
+    </div>
+    <div class="polaroid">
+      <div class="polaroid-img"><img src="GOOFY FACES.jpeg" style="width:100%;height:100%;object-fit:cover;"></div>
+      <div class="polaroid-caption">Always ♡</div>
+    </div>
+    <div class="polaroid">
+      <div class="polaroid-img"><img src="FLOWERS.jpeg" style="width:100%;height:100%;object-fit:cover;"></div>
+      <div class="polaroid-caption">My fave ♡</div>
+    </div>
+    <div class="polaroid">
+      <div class="polaroid-img"><img src="FLYNN AND RAPUNZEL.jpeg" style="width:100%;height:100%;object-fit:cover;"></div>
+      <div class="polaroid-caption">Forever ♡</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ SPECIAL PARAGRAPH ══════ -->
+<section class="special-section">
+  <div class="special-inner">
+    <div class="special-eyebrow">✦ from my heart to yours ✦</div>
+    <p class="special-text">
+      It's always been <em>you're my good girl</em> — how about we change things?
+      Why can't it be <em>I'm your good boy</em>?
+      I would love for me to be yours, follow my mommy and make her proud. 🐾💕
+    </p>
+  </div>
+</section>
+
+<!-- ══════ PROPOSAL / ANSWER ══════ -->
+<section class="proposal-section">
+  <div class="proposal-question">So… will you?</div>
+  <p style="font-size:0.9rem;color:rgba(255,255,255,0.6);margin-bottom:2rem;letter-spacing:1px;">Choose wisely 😉</p>
+
+  <div class="answer-buttons">
+    <button class="btn-yes" onclick="sayYes()">Yes, of course! 💕</button>
+    <button class="btn-no" id="noBtn" onmouseover="moveNoBtn()" onclick="moveNoBtn()">Maybe later…</button>
+  </div>
+
+  <div id="yesMsg">
+    <div class="yes-text">Yay!! I promise to always be by your side🎉💖</div>
+    <p style="margin-top:1rem;font-size:0.9rem;color:rgba(255,255,255,0.7);">I promise to always be your good boy 🐾</p>
+  </div>
+</section>
+
+<!-- ══════ LETTER ══════ -->
+<section class="letter-section">
+  <div class="letter-photo-small"><img src="KARURA.jpeg" style="width:100%;height:100%;object-fit:cover;border-radius:4px;"></div>
+  <div class="letter-paper">
+    <div class="letter-text">
+      <p class="letter-greeting">Hey my pretty princess,</p>
+      <p>I made this for you because you deserve more than just words typed in a chat. You deserve something you can look back on and smile at.</p>
+      <p>I really love you more than I probably let on and I'd love the chance to be yours officially. I'll be your good boy, I'll make you proud and I'll show up for you every single day.</p>
+      <p>I know I'm not perfect, but I promise to always try my best for you. You're worth every effort.</p>
+      <p style="margin-top:1rem;font-style:italic;">All yours,<br>
+      <span style="font-family:'Great Vibes',cursive;font-size:1.6rem;color:var(--crimson);">Your boy ♡</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ FOOTER ══════ -->
+<footer class="footer">
+  <span class="footer-heart">❤️</span>
+  <div class="footer-text">I love you so so much</div>
+  <div class="footer-sub">Made just for you</div>
+</footer>
+
+<script>
+  // Floating hearts
+  const container = document.getElementById('floatingHearts');
+  const hearts = ['❤️','💕','💖','💗','💓'];
+
+  function spawnHeart() {
+    const h = document.createElement('div');
+    h.className = 'fheart';
+    h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.fontSize = (0.7 + Math.random() * 1.2) + 'rem';
+    const dur = 6 + Math.random() * 8;
+    h.style.animationDuration = dur + 's';
+    h.style.animationDelay = Math.random() * 2 + 's';
+    container.appendChild(h);
+    setTimeout(() => h.remove(), (dur + 2) * 1000);
+  }
+
+  setInterval(spawnHeart, 1200);
+  for (let i = 0; i < 6; i++) setTimeout(spawnHeart, i * 400);
+
+  // Send notification to Formspree
+  async function sendNotification(answer) {
+    try {
+      await fetch('https://formspree.io/f/xqeownzz', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          answer: answer,
+          message: answer === 'YES'
+            ? '🎉 She said YES to being your girlfriend!'
+            : '💔 She hovered over No (but it kept running away 😄)'
+        })
+      });
+    } catch(e) { console.log('Notification error', e); }
+  }
+
+  // Yes button
+  function sayYes() {
+    document.getElementById('yesMsg').style.display = 'block';
+    document.querySelector('.answer-buttons').style.display = 'none';
+    for (let i = 0; i < 20; i++) setTimeout(spawnHeart, i * 100);
+    sendNotification('YES');
+  }
+
+  // No button runs away
+  let noHoverCount = 0;
+  function moveNoBtn() {
+    const btn = document.getElementById('noBtn');
+    const maxX = window.innerWidth - 160;
+    const maxY = window.innerHeight - 60;
+    btn.style.position = 'fixed';
+    btn.style.left = Math.random() * maxX + 'px';
+    btn.style.top = Math.random() * maxY + 'px';
+    btn.style.zIndex = '1000';
+    noHoverCount++;
+    if (noHoverCount === 3) sendNotification('NO (tried to click No 3 times)');
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.polaroid, .message-card, .letter-paper, .special-inner');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  reveals.forEach(el => {
+    el.style.opacity = '0';
+    el.style.transition = 'opacity 0.7s ease';
+    io.observe(el);
+  });
+</script>
+</body>
+</html>
